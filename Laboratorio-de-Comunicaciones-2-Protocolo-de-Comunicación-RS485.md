@@ -12,6 +12,7 @@ ventajas como la disminución de cableado puesto que solo es un cable, dependien
   Fig. 1. Buses de Campo.[1]
 
 * **Protocolo Modbus:** 
+
 * **Protocolo Profibus:** 
 * **Comunicación RS-485:** 
 * **Comunicación I2C:** 
@@ -25,6 +26,10 @@ ventajas como la disminución de cableado puesto que solo es un cable, dependien
 # Materiales
 
 # Propuesta
+La  propuesta para el desarrollo de la practica consiste en construir un sistema basado en un microcontrolador maestro y otro esclavo, el primer microcontrolador es una STM32F767ZIT6 al cual se le asigna la tarea de controlar y simular la estabilidad de un avión aplicando pulsos por pwm en los motores, esto para aplicar o restringir más corriente haciendo uso para ello de un sensor de giro o aceleración (MPU6050) comunicado por I2C, al circuito de los motores se le incorpora una resistencia de bajo homenaje con el fin de leer su voltaje de salida y de esa forma calcular la corriente que fluye por ella (voltaje leído por ADC); El dato tomado y codificado de corriente será enviado por medio de dos módulos de RS485 configurados maestro esclavo, dicha lectura será transmitida y visualizada por un display o lcd 2x16 comunicado a I2C, esta lectura será disponible según la señal recibida por un módulo Bluetooth (HC-05) conectado al microcontrolador maestro y dirigida por una interfaz.
 
+![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/Propuesta.png)
+
+Fig #. Propuesta elaborada con acelerómetro, motores y STM32F767zi.
 # Referencias 
 [1]
