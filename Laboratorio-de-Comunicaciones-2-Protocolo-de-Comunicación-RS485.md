@@ -13,9 +13,14 @@ ventajas como la disminución de cableado puesto que solo es un cable, dependien
 
 * **Protocolo Modbus:** Es un protocolo de comunicación bastante usado en la industria pues consiste en una interacción maestro-esclavo en donde el maestro es solo uno y puede manejar alrededor de 247 esclavos. Esta comunicación entre el maestro y sus esclavos consiste en que el maestro puede tanto leer como escribir datos en sus esclavos pero los esclavos no pueden ofrecer información hasta no tener la orden del maestro para hacerlo.[2]
  
-Además, gracias a que es un comunicación estándar hoy en día se conoce a este protocolo como red Modbus estándar y permite manejar protocolos como RS232, RS485 o incluso RS422, gracias a que es un protocolo que publica abiertamente y esta libre de derechos se volvió estándar y se utiliza bastante para conectar unidades de vigilancia con sistemas de control y adquisición de datos. 
+  Además, gracias a que es un comunicación estándar hoy en día se conoce a este protocolo como red Modbus estándar y permite manejar protocolos como RS232, RS485 o incluso RS422, gracias a que es un protocolo que publica abiertamente y esta libre de derechos se volvió estándar y se utiliza bastante para conectar unidades de vigilancia con sistemas de control y adquisición de datos. 
+
+  ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/imagen_2022-08-30_164713670.png)
+
+ Fig 2. Red Modbus.
 
 * **Protocolo Profibus:** 
+
 * **Comunicación RS-485:** 
 * **Comunicación I2C:** 
 * **Bluetooth:** 
