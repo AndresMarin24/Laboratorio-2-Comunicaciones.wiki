@@ -45,29 +45,43 @@ inalámbricas y facilitar la sincronización de datos entre equipos personales.[
  
    Fig 6. Bluetooth.[5]
 
-* **Resistencia Shunt:** 
+* **Resistencia Shunt:** Son resistencias bastante pequeñas, por lo general menores a 1 Ω, y se utilizan esencialmente para medir corriente en lugares donde es difícil acceder o no se puede meter el amperímetro, por ello se utiliza esta resistencia y se mide el voltaje en la misma de manera que por ley de ohm se puede obtener la corriente que fluye por allí.[7] A continuación se muestra una esquemático con resistencia shunt.
 
-* **Incertidumbre de medida:** 
+  ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/imagen_2022-08-30_182700562.png)
 
+   Fig 7. Circuito con resistencia shunt.
+
+  La figura 7 muestra la configuración para aplicar el método de la resistencia de shunt, se analiza que la señal de entrada se transmite al osciloscopio por un cable coaxial, entonces, teniendo en cuenta que el elemento es puramente resistivo, se debe de tener en cuenta que la caída de tensión que se presenta es simplemente la siguiente relación lineal dada por la ley de ohm:
+
+  𝑣𝑚(𝑡) = 𝑅𝑚 * 𝑖(𝑡)
+
+  Este modelo es una aproximación de una resistencia Shunt, con la condición de que este comportamiento se da para mediciones en donde la corriente se da con baja frecuencia. Los valores de estas resistencias, como se mencionaba anteriormente, se encuentran típicamente entre los 0.1 y 100mΩ, y dicho valor
+se encuentra explícito por la cantidad de disipación de calor.[8]
+
+* **Incertidumbre de medida:** Es un parámetro de evaluación indispensable para la toma de datos, pues este parámetro asociado a la medición ayuda a determinar la dispersión de los valores tomados, esto se puede ver sujeto al ejercicio del mensurando puesto que los instrumentos de medición traen consigo un error. Pues en otras palabras la incertidumbre es el intervalo de valores donde se encuentra el valor real de la medida realizada.[9]
+
+   ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/imagen_2022-08-30_184425491.png)
+
+   Fig 8. Incertidumbre de medida.
 
 # Esquema
 ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/439bee94-0bba-4e1e-9861-1cbd1a56eec6.jpg)
 
-Fig #. Esquema de conexión.
+Fig 9. Esquema de conexión.
 
 # Materiales
 A continuación se observa una tabla donde se expone el material necesario para la elaboración del laboratorio en donde se expresa cada material y la cantidad del mismo.
 
 ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/imagen_2022-08-30_162008971.png)
 
-Fig #. Tabla de materiales
+Fig 10. Tabla de materiales
 
 # Propuesta
 La  propuesta para el desarrollo de la practica consiste en construir un sistema basado en un microcontrolador maestro y otro esclavo, el primer microcontrolador es una STM32F767ZIT6 al cual se le asigna la tarea de controlar y simular la estabilidad de un avión aplicando pulsos por pwm en los motores, esto para aplicar o restringir más corriente haciendo uso para ello de un sensor de giro o aceleración (MPU6050) comunicado por I2C, al circuito de los motores se le incorpora una resistencia de bajo ohmeaje con el fin de leer su voltaje de salida y de esa forma calcular la corriente que fluye por ella (voltaje leído por ADC); El dato tomado y codificado de corriente será enviado por medio de dos módulos de RS485 configurados maestro esclavo, dicha lectura será transmitida y visualizada por un display o lcd 2x16 comunicado a I2C, esta lectura será disponible según la señal recibida por un módulo Bluetooth (HC-05) conectado al microcontrolador maestro y dirigida por una interfaz.
 
 ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/Propuesta.png)
 
-Fig #. Propuesta elaborada con acelerómetro, motores y STM32F767zi.
+Fig 11. Propuesta elaborada con acelerómetro, motores y STM32F767zi.
 
 # Referencias 
 [1] "Qué es un Bus de Campo y para qué sirve". aula21 | Formación para la Industria. https://www.cursosaula21.com/que-es-un-bus-de-campo/
@@ -81,3 +95,11 @@ Fig #. Propuesta elaborada con acelerómetro, motores y STM32F767zi.
 [5] "▷ Comunicación I2C PIC Explicación Fácil". Control Automático Educación. https://controlautomaticoeducacion.com/microcontroladores-pic/comunicacion-i2c/
 
 [6] A. Garcia Vargas. "https://repository.uaeh.edu.mx/bitstream/bitstream/handle/123456789/10725/Bluetooth.pdf?sequence=1&isAllowed=y#:~:text=Bluetooth". Repositorio Académico Digital. https://repository.uaeh.edu.mx/bitstream/bitstream/handle/123456789/10725/Bluetooth.pdf?sequence=1&amp;isAllowed=y#:~:text=Bluetooth
+
+[7] "Resistencia Shunt | PVEducation". PVEducation. [https://www.pveducation.org/es/fotovoltaica/4-operación-de-célula-solar/resistencia-shunt](https://www.pveducation.org/es/fotovoltaica/4-operaci%C3%B3n-de-c%C3%A9lula-solar/resistencia-shunt)
+
+[8] Tovar, A., & Estepa, J. (2022). Diseño y construcción de una resistencia shunt tubular de hast 20[KA ] para un generador de impulsos de corriente 8/20 (1.ª ed.).
+
+[9] CandelTec. "La importancia de conocer la incertidumbre de una medida". CandelTec. [https://www.candeltec.es/la-importancia-de-conocer-la-incertidumbre-de-una-medida#:~:text=La%20incertidumbre%20de%20una%20medida%20se%20define%20como%20el%20parámetro,de%20valores%20en%20donde%20existe](https://www.candeltec.es/la-importancia-de-conocer-la-incertidumbre-de-una-medida#:~:text=La%20incertidumbre%20de%20una%20medida%20se%20define%20como%20el%20par%C3%A1metro,de%20valores%20en%20donde%20existe)
+
+
