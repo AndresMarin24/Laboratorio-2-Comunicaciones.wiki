@@ -1,6 +1,6 @@
 **Elaborado por Sara María Sánchez Rey, Daniel Rodríguez Cuervo, Andres Juan Marin Contreras & Tatiana Valentina Vargas**
 
-# Descripción
+# Marco Teórico
 * **Buses de campo:** 
 * **Comunicación RS-485:** 
 * **Comunicación I2C:** 
@@ -14,3 +14,4 @@
 
 # Propuesta
 
+# Referencias 
