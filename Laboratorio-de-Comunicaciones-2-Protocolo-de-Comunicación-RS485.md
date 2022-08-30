@@ -25,8 +25,18 @@ ventajas como la disminución de cableado puesto que solo es un cable, dependien
 
    Fig 3. Red Profibus.[3]
 
-* **Comunicación RS-485:** 
-* **Comunicación I2C:** 
+* **Comunicación RS-485:** Es un estándar de la capa física según el modelo OSI definido como un sistema de comunicación en bus diferencial multipunto, pues esto consiste en que posee canales A y B que realizan un diferencial de voltaje y permiten tener resistencia ante perturbaciones puesto que al entrar una perturbación afecta a ambos canales por igual manteniendo la proporción de la señal. Además, esta comunicación es ideal para transmitir en velocidades medianas sobre largas distancias gracias a su función half-duplex.[4]
+
+  ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/imagen_2022-08-30_173656689.png)
+
+   Fig 4. Comunicación RS485.
+
+* **Comunicación I2C:** Consiste en un protocolo bastante utilizado para la comunicación con sensores digitales, pues esto se debe a que este protocolo se da por medio de dos hilos a los cuales se conectan diversos dispositivos, teniendo en cuenta que algunos de ellos serán maestros y otro esclavos, por tanto, para reconocer que posición tiene cada dispositivo en la jerarquía y saber a quien se dirige el maestro se utiliza un sistema de direcciones, de manera que el maestro nombra esa dirección y dice al esclavo si desea leer o enviar datos. Cabe destacar que los dos hilos hacen referencia a los pines SDA y SDL de cada componente manejado por I2C, además se utiliza una velocidad máxima de 100 kbps.[5] A continuación se muestra su conexión:
+
+    ![image](https://user-images.githubusercontent.com/111038652/187557773-20a93262-e9b9-4023-a3c4-ada192dd0fb9.png)
+
+     Fig 5. Comunicación I2C.[5]
+
 * **Bluetooth:** 
 * **Resistencia Shunt:** 
 * **Incertidumbre de medida:** 
@@ -45,7 +55,7 @@ A continuación se observa una tabla donde se expone el material necesario para 
 Fig #. Tabla de materiales
 
 # Propuesta
-La  propuesta para el desarrollo de la practica consiste en construir un sistema basado en un microcontrolador maestro y otro esclavo, el primer microcontrolador es una STM32F767ZIT6 al cual se le asigna la tarea de controlar y simular la estabilidad de un avión aplicando pulsos por pwm en los motores, esto para aplicar o restringir más corriente haciendo uso para ello de un sensor de giro o aceleración (MPU6050) comunicado por I2C, al circuito de los motores se le incorpora una resistencia de bajo homenaje con el fin de leer su voltaje de salida y de esa forma calcular la corriente que fluye por ella (voltaje leído por ADC); El dato tomado y codificado de corriente será enviado por medio de dos módulos de RS485 configurados maestro esclavo, dicha lectura será transmitida y visualizada por un display o lcd 2x16 comunicado a I2C, esta lectura será disponible según la señal recibida por un módulo Bluetooth (HC-05) conectado al microcontrolador maestro y dirigida por una interfaz.
+La  propuesta para el desarrollo de la practica consiste en construir un sistema basado en un microcontrolador maestro y otro esclavo, el primer microcontrolador es una STM32F767ZIT6 al cual se le asigna la tarea de controlar y simular la estabilidad de un avión aplicando pulsos por pwm en los motores, esto para aplicar o restringir más corriente haciendo uso para ello de un sensor de giro o aceleración (MPU6050) comunicado por I2C, al circuito de los motores se le incorpora una resistencia de bajo ohmeaje con el fin de leer su voltaje de salida y de esa forma calcular la corriente que fluye por ella (voltaje leído por ADC); El dato tomado y codificado de corriente será enviado por medio de dos módulos de RS485 configurados maestro esclavo, dicha lectura será transmitida y visualizada por un display o lcd 2x16 comunicado a I2C, esta lectura será disponible según la señal recibida por un módulo Bluetooth (HC-05) conectado al microcontrolador maestro y dirigida por una interfaz.
 
 ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/Propuesta.png)
 
@@ -57,4 +67,6 @@ Fig #. Propuesta elaborada con acelerómetro, motores y STM32F767zi.
 [2] "Modbus: Qué es y cómo funciona | Comunicaciones Industriales". aula21 | Formación para la Industria. https://www.cursosaula21.com/modbus-que-es-y-como-funciona/
 
 [3] "PROFIBUS: Qué es, cómo funciona y tipos | Comunicaciones Industriales". aula21 | Formación para la Industria. https://www.cursosaula21.com/que-es-profibus/
+
+[4] "Comunicación RS485 con Arduino". Naylamp Mechatronics - Perú. https://naylampmechatronics.com/blog/37_comunicacion-rs485-con-arduino.html
 
