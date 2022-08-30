@@ -19,7 +19,11 @@ ventajas como la disminución de cableado puesto que solo es un cable, dependien
 
  Fig 2. Red Modbus.
 
-* **Protocolo Profibus:** 
+* **Protocolo Profibus:** Por sus siglas Process Field Bus, es un estándar de red digital de campo abierto que permite establecer una comunicación entre los sensores de campo y el sistema de control, pues esta red busca reducir costes, ganar flexibilidad y rapidez, es por ello que es la red mas utilizada a nivel mundial y cuenta con la base instalada mas grande del mercado. Una cosa a resaltar es que los datos se transmiten en ciclos, permitiendo efectuar una comunicación mas eficiente y rápida que muchas otras, sin embargo, las alarmas, para metro y diagnósticos no se transmiten de forma cíclica sin no que se dan cuando los pide el maestro. Por tanto esta red se utiliza para automatización de procesos. 
+
+  ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/imagen_2022-08-30_171408897.png)
+
+ Fig 3. Red Profibus.
 
 * **Comunicación RS-485:** 
 * **Comunicación I2C:** 
