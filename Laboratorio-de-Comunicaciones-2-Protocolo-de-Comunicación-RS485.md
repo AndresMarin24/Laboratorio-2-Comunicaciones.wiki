@@ -17,13 +17,13 @@ ventajas como la disminución de cableado puesto que solo es un cable, dependien
 
   ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/imagen_2022-08-30_164713670.png)
 
- Fig 2. Red Modbus.
+   Fig 2. Red Modbus.
 
-* **Protocolo Profibus:** Por sus siglas Process Field Bus, es un estándar de red digital de campo abierto que permite establecer una comunicación entre los sensores de campo y el sistema de control, pues esta red busca reducir costes, ganar flexibilidad y rapidez, es por ello que es la red mas utilizada a nivel mundial y cuenta con la base instalada mas grande del mercado. Una cosa a resaltar es que los datos se transmiten en ciclos, permitiendo efectuar una comunicación mas eficiente y rápida que muchas otras, sin embargo, las alarmas, para metro y diagnósticos no se transmiten de forma cíclica sin no que se dan cuando los pide el maestro. Por tanto esta red se utiliza para automatización de procesos. 
+* **Protocolo Profibus:** Por sus siglas Process Field Bus, es un estándar de red digital de campo abierto que permite establecer una comunicación entre los sensores de campo y el sistema de control, pues esta red busca reducir costes, ganar flexibilidad y rapidez, es por ello que es la red mas utilizada a nivel mundial y cuenta con la base instalada mas grande del mercado. Una cosa a resaltar es que los datos se transmiten en ciclos, permitiendo efectuar una comunicación mas eficiente y rápida que muchas otras, sin embargo, las alarmas, para metro y diagnósticos no se transmiten de forma cíclica sin no que se dan cuando los pide el maestro. Por tanto esta red se utiliza para automatización de procesos. [3]
 
   ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/imagen_2022-08-30_171534630.png)
 
- Fig 3. Red Profibus.
+   Fig 3. Red Profibus.[3]
 
 * **Comunicación RS-485:** 
 * **Comunicación I2C:** 
@@ -55,3 +55,6 @@ Fig #. Propuesta elaborada con acelerómetro, motores y STM32F767zi.
 [1] "Qué es un Bus de Campo y para qué sirve". aula21 | Formación para la Industria. https://www.cursosaula21.com/que-es-un-bus-de-campo/
 
 [2] "Modbus: Qué es y cómo funciona | Comunicaciones Industriales". aula21 | Formación para la Industria. https://www.cursosaula21.com/modbus-que-es-y-como-funciona/
+
+[3] "PROFIBUS: Qué es, cómo funciona y tipos | Comunicaciones Industriales". aula21 | Formación para la Industria. https://www.cursosaula21.com/que-es-profibus/
+
