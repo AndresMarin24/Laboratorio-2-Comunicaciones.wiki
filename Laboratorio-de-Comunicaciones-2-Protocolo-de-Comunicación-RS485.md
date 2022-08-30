@@ -1,8 +1,13 @@
-**Elaborado por Sara María Sanchez Rey, Daniel Rodriguez Cuervo, Andres Juan Marin Contreras & Tatiana Valentina Vargas**
+**Elaborado por Sara María Sánchez Rey, Daniel Rodríguez Cuervo, Andres Juan Marin Contreras & Tatiana Valentina Vargas**
 
 # Descripción
-* **Señal análoga:** 
-buses de campo, RS485, I2C o SPI, Bluetooth, resistencia shunt, incertidumbre de medida
+* **Buses de campo:** 
+* **Comunicación RS-485:** 
+* **Comunicación I2C:** 
+* **Bluetooth:** 
+* **Resistencia Shunt:** 
+* **Incertidumbre de medida:** 
+
 # Esquema
 
 # Materiales
