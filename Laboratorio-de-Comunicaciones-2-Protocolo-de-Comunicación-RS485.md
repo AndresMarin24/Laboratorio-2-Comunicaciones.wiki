@@ -22,6 +22,9 @@ ventajas como la disminución de cableado puesto que solo es un cable, dependien
 
 
 # Esquema
+![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/439bee94-0bba-4e1e-9861-1cbd1a56eec6.jpg)
+
+Fig #. Esquema de conexión.
 
 # Materiales
 A continuación se observa una tabla donde se expone el material necesario para la elaboración del laboratorio en donde se expresa cada material y la cantidad del mismo.
@@ -36,5 +39,6 @@ La  propuesta para el desarrollo de la practica consiste en construir un sistema
 ![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/Propuesta.png)
 
 Fig #. Propuesta elaborada con acelerómetro, motores y STM32F767zi.
+
 # Referencias 
 [1]
