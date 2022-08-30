@@ -37,8 +37,16 @@ ventajas como la disminución de cableado puesto que solo es un cable, dependien
 
      Fig 5. Comunicación I2C.[5]
 
-* **Bluetooth:** 
+* **Bluetooth:** Es una frecuencia de radio de disponibilidad universal que conecta entre sí los dispositivos habilitados situados a una distancia de hasta 10 metros. Permite conectar un ordenador portátil o un dispositivo de bolsillo con otros ordenadores portátiles, teléfonos, cámaras,
+etc. Este módulo permite conectar de forma rápida con velocidades de hasta 780 kbps, permitiendo realizar tareas de inmediato cómo imprimir un documento, sin la necesidad de cables. Para este laboratorio se hace uso del módulo bluetooth HC-06 y el HC-05, que permite conectar diferentes dispositivos de forma inalámbrica, dándose entre dos dispositivos, uno es el esclavo y el otro el maestro. A nivel general, el bluetooth tiene como principales ventajas las de facilitar las comunicaciones entre equipos móviles, eliminar los cables y conectores entre éstos, y ofrecer la posibilidad de crear pequeñas redes
+inalámbricas y facilitar la sincronización de datos entre equipos personales.[6]
+
+   ![image](https://user-images.githubusercontent.com/111038652/187558802-690f4ad2-64e8-4c1c-90bc-0a8dd11323d0.png)
+ 
+   Fig 6. Bluetooth.[5]
+
 * **Resistencia Shunt:** 
+
 * **Incertidumbre de medida:** 
 
 
@@ -70,3 +78,6 @@ Fig #. Propuesta elaborada con acelerómetro, motores y STM32F767zi.
 
 [4] "Comunicación RS485 con Arduino". Naylamp Mechatronics - Perú. https://naylampmechatronics.com/blog/37_comunicacion-rs485-con-arduino.html
 
+[5] "▷ Comunicación I2C PIC Explicación Fácil". Control Automático Educación. https://controlautomaticoeducacion.com/microcontroladores-pic/comunicacion-i2c/
+
+[6] A. Garcia Vargas. "https://repository.uaeh.edu.mx/bitstream/bitstream/handle/123456789/10725/Bluetooth.pdf?sequence=1&isAllowed=y#:~:text=Bluetooth". Repositorio Académico Digital. https://repository.uaeh.edu.mx/bitstream/bitstream/handle/123456789/10725/Bluetooth.pdf?sequence=1&amp;isAllowed=y#:~:text=Bluetooth
