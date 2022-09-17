@@ -83,6 +83,60 @@ La  propuesta para el desarrollo de la practica consiste en construir un sistema
 
 Fig 11. Propuesta elaborada con acelerómetro, motores y STM32F767zi.
 
+# Resultados
+Para este laboratorio logramos realizar un montaje que simula el funcionamiento de un avión. Al tener que utilizar una pantalla LCD por el protocolo de comunicación I2C, se dispone en esta al encender el montaje un mensaje de bienvenida al avión, y se evidencia que este esta completamente quieto, ya que los motores que simulan su movimiento se encuentran apagados. 
+
+Por medio de bluetooth desde un computador, a el módulo HC05, se envía el accionamiento de este. Hay que recordar, que la tarjeta STM es la que trabaja como maestro y el Arduino como esclavo. Este módulo Bluetooth recibe la señal de encender o apagar el avión.
+Para verificar el funcionamiento del módulo Bluetooth, lo que se realizó fue cargar el programa a la STM, y posteriormente darle su alimentación desde otro computador, y efectivamente se logra esta comunicación de manera rápida, ya que no hay tiempo de espera perceptible desde que se envía el comando de encender o apagar los motores del avión.
+
+Para simular este avión se utilizaron dos motores grandes, los cuales se muestran en las alas del avión, estos se controlan con una señal PWM que envía el microcontrolador, pero esta señal se da cuando la MPU manda los valores de la estabilidad del motor. Este sensor nos dice la inclinación en la que se encuentra y así prende uno o ambos motores según necesite el avión para estabilizarse. Es decir que, si la MPU se inclina hacia la izquierda, se toma como si el motor de este lado necesitara encenderse para estabilizar el avión. Este también cuenta con otro motor el cual está ubicado en la parte delantera del avión. Este motor estará encendido si la señal del módulo bluetooth así lo indica, es decir que se puede apagar y encender por medio de la transmisión bluetooth de un computador a este módulo y después esa información la procesa la tarjeta STM.
+
+![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/Fig%2012.jpg)
+
+Fig 12. Montaje del avión con disposición de los motores 
+
+Este motor se conecta en serie a una resistencia de un valor muy pequeño, ya que el fin es medir la corriente que pasa por este motor. La resistencia mas pequeña que se logra obtener es de 0.55 ohms, la cual se logra ubicando 4 resistencias de 2.2 ohms en paralelo. Para medir la corriente que pasa por el motor, se debe medir el voltaje en la resistencia, ya que teóricamente al tener estos dos elementos en serie, tendrán la misma corriente. Al tener la misma corriente y conocer la medición de voltaje en la resistencia y su valor en ohmios, podemos conocer su corriente con la ley de ohm. 
+
+La medición de esta corriente se realiza utilizando un ADC de 12 bits, la razón por la cual se escoge este valor es que como se muestra en la siguiente tabla, cada valor de ADC cuenta con determinadas divisiones las cuales muestran la resolución de lectura del voltaje. Al dividir el voltaje de 3.3V que es el del microcontrolador entre el numero de divisiones, se obtiene la diferencia de voltaje que es capaz de medir. Por ejemplo, el de 8 bits, lee variaciones de 0.01289V, es decir, que, si la variación es menor que esta, no la va a reconocer. Según este valor de voltaje de lectura, se divide entre 0.55 ohmios que es el valor de la resistencia, y se evidencia el valor de variación posible de la corriente que le es posible leer. La corriente para este motor varia entre 1mA y 70mA, por lo tanto, sería importante que reconociera las variaciones de 1mA. Por lo tanto, el de 8 bits no funciona ya que solo reconoce variaciones de a 23mA, al igual que el de 10 bits que reconoce variaciones de 5.86mA. Esto no es suficiente, por lo tanto, se escoge el de 12 bits que permite leer variaciones de 1.46mA, y es la máxima resolución que permite esta tarjeta.
+
+![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/Fig%2013.jpg.png)
+
+Fig 13. Tabla de comparación de divisiones de ADC
+
+Al programar el calculo de esta corriente con el microcontrolador con el valor de 0.55 ohmios se evidencia que la lectura que se hace con un multímetro es bastante alejada a la obtenida según la medición de voltaje del ADC. Por lo tanto, se encuentra que, al ser una resistencia tan pequeña, la resistencia del protoboard y de los jumpers utilizados afecta esta medición. Al medir la resistencia total se obtiene un valor de 2.8 ohmios, por lo tanto, a esto se debe el error obtenido. Al evaluar la lectura del voltaje con este nuevo valor de resistencia se obtienen valores de corriente con el microcontrolador bastante cercanos.
+
+Hay que mencionar que también como método de aproximación se utilizó el voltaje de medición del ADC y el valor de la corriente medida con el multímetro para acercar el valor de la resistencia. Esto coincidió bastante cerca con la medición directamente de la resistencia. 
+
+En la siguiente foto se puede ver la lectura cunado el motor esta apagado con un error del 2.15%.
+
+![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/Fig%2014.jpg)
+
+Fig 14. Medición de corriente con motor apagado
+
+Para la siguiente medición se mide la corriente cuando el motor está encendido, donde se obtiene un error del 0.49%.
+
+![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/Fig%2015.jpg)
+
+Fig 15. Medición de corriente con motor encendido
+
+Con estos resultados se puede observar que la medición es bastante precisa y exacta. Por otro lado, tenemos que esta corriente que es calculada al recibir el voltaje por el ADC de la STM, es enviada por transmisión serial a nuestro Arduino el cual funciona como esclavo. Esta transmisión de datos se realiza con el protocolo RS485, se realiza con dos módulos donde se conecta de forma de transmisión para la STM y como receptor para el Arduino. De esta manera se envía el dato de la corriente para poder presentar la información en la LCD por I2C, la cual esta conectada al Arduino. 
+
+Esta transmisión se realiza de manera óptima ya que la trama de datos que se envía es la misma que el Arduino recibe, obtenido una transmisión de datos correcta y confiable. Esto se mide utilizando un osciloscopio en la transmisión y la recepción.
+
+![](https://github.com/AndresMarin24/Laboratorio-2-Comunicaciones/blob/main/Imagenes/Fig%2016.png)
+
+Fig 16. Transmisión y recepción de datos por comunicación RS485
+
+De color amarillo se observa la transmisión y de color verde la recepción de datos. Se puede evidenciar que la transmisión y la recepción son bastante similares, que en cuanto a valores lógicos se mandan los deseados sin error alguno. Igualmente se puede ver que el tiempo en que se transmite y recibe es igual y no hay desfase evidente o significante para esta aplicación. La única variación que se muestra es que el valor DC de la señal varía según el receptor y transmisor, pero que este proceso se logra satisfactoriamente. 
+
+También se evidencia el concepto de bus de campo en este laboratorio ya que a un mismo bus conectamos diversos dispositivos por diferentes protocolos. Desde el microcontrolador STM tenemos un bus de campo donde conectamos por transmisión bluetooth el computador, también conectamos por protocolo RS485 el Arduino como esclavo. Igualmente se conecta a la STM por el protocolo I2C el sensor MPU. Del Arduino que es trabaja como esclavo se obtiene otro bus de campo que conecta por protocolo I2C el Display. 
+
+# Conclusiones
+
+
+
+
+
 # Referencias 
 [1] "Qué es un Bus de Campo y para qué sirve". aula21 | Formación para la Industria. https://www.cursosaula21.com/que-es-un-bus-de-campo/
 
